@@ -1,6 +1,6 @@
 import { profile } from "@/data/profile";
 
-const fallbackSiteUrl = "http://localhost:3000";
+const fallbackSiteUrl = "http://localhost:4000";
 
 export const siteConfig = {
   name: profile.name,
