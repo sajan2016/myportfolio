@@ -50,25 +50,25 @@ export const profile: Profile = {
     },
   ],
   photo: {
-    src: "/images/sajan-gurung-cutout.png",
+    src: "/images/sajan-gurung-cutout.webp",
     alt: "Professional portrait of Sajan Gurung",
     width: 1308,
     height: 1203,
   },
   email: {
-    value: "email@placeholder.dev",
-    placeholder: true,
+    value: "sajanmylife@gmail.com",
+    placeholder: false,
   },
   links: {
     github: {
       label: "GitHub",
-      href: "",
-      placeholder: true,
+      href: "https://github.com/sajan2016",
+      placeholder: false,
     },
     linkedin: {
       label: "LinkedIn",
-      href: "",
-      placeholder: true,
+      href: "https://www.linkedin.com/in/sajan-gurung-6180aa97/",
+      placeholder: false,
     },
     youtube: {
       label: "YouTube",

@@ -11,7 +11,7 @@ export function Panel({ children, className, id }: PanelProps) {
     <div
       id={id}
       className={cn(
-        "rounded-2xl border border-line bg-navy-900/80 shadow-[0_0_0_1px_var(--theme-overlay)]",
+        "rounded-2xl border border-line bg-navy-900/90 shadow-[0_10px_30px_rgb(15_23_42_/_0.06)]",
         className,
       )}
     >

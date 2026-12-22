@@ -23,15 +23,15 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <Container className="grid gap-4 pb-8 lg:grid-cols-2">
+        <Container className="below-fold grid gap-4 pb-8 lg:grid-cols-2">
           <AboutSection />
           <ExperienceSection />
         </Container>
-        <Container className="grid gap-4 pb-8 lg:grid-cols-[0.85fr_1.35fr]">
+        <Container className="below-fold grid gap-4 pb-8 lg:grid-cols-[0.85fr_1.35fr]">
           <SkillsSection />
           <ProjectsSection />
         </Container>
-        <Container className="grid gap-4 pb-10 lg:grid-cols-[1.05fr_1fr_0.95fr]">
+        <Container className="below-fold grid gap-4 pb-10 lg:grid-cols-[1.05fr_1fr_0.95fr]">
           <ArchitectureSection />
           <AiSection />
           <ContactSection />

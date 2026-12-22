@@ -7,6 +7,8 @@ import {
 import { Button } from "@/components/ui/Button";
 import { profile } from "@/data/profile";
 
+const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email.value)}`;
+
 export function ContactSection() {
   return (
     <section
@@ -15,10 +17,10 @@ export function ContactSection() {
     >
       <div className="contact-panel__media pointer-events-none absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/hero-particle-wave.png"
+          src="/images/contact-constellation.jpg"
           alt=""
           fill
-          sizes="(max-width: 1024px) 100vw, 360px"
+          sizes="(max-width: 1024px) 100vw, 420px"
           className="contact-panel__image"
         />
         <div className="contact-panel__overlay absolute inset-0" />
@@ -31,7 +33,8 @@ export function ContactSection() {
           {profile.contactCta.description}
         </p>
         <div className="mt-5">
-          <Button href="#contact" variant="light">
+          <Button href={gmailComposeHref} variant="light">
+            <Mail className="size-4" aria-hidden="true" />
             Get in Touch
             <ArrowRight className="size-4" aria-hidden="true" />
           </Button>
@@ -64,15 +67,6 @@ export function ContactSection() {
             <span title="GitHub link pending" aria-label="GitHub link pending">
               <GitHubIcon className="size-4" />
             </span>
-          )}
-          {profile.email.placeholder ? (
-            <span title="Email pending" aria-label="Email pending">
-              <Mail className="size-4" />
-            </span>
-          ) : (
-            <a href={`mailto:${profile.email.value}`} aria-label="Email">
-              <Mail className="size-4" />
-            </a>
           )}
         </div>
       </div>

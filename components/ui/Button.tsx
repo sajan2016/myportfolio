@@ -32,7 +32,7 @@ export function Button({
   type = "button",
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-200",
+    "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium tracking-wide transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:-translate-y-px",
     variantClasses[variant],
     disabled && "pointer-events-none cursor-not-allowed opacity-50",
     className,

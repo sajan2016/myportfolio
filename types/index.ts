@@ -98,6 +98,7 @@ export type Project = {
   };
   githubUrl: string;
   liveUrl?: string;
+  demoUrl: string;
   detailsHref: string;
   placeholder: boolean;
 };

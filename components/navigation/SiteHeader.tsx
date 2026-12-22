@@ -58,7 +58,7 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-navy-950/80 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 border-b border-hairline bg-navy-950/92">
       <Container className="flex h-16 items-center justify-between gap-3">
         <a href="#home" className="flex shrink-0 items-center gap-2 text-ink">
           <LogoMark className="size-7 text-accent" />
@@ -68,7 +68,7 @@ export function SiteHeader() {
         </a>
 
         <nav
-          className="hidden items-center gap-0.5 rounded-full border border-hairline bg-navy-900/75 px-1.5 py-1.5 lg:flex"
+          className="site-nav hidden items-center gap-0.5 rounded-full border border-hairline bg-navy-900/90 px-1.5 py-1.5 shadow-[0_8px_24px_rgb(15_23_42_/_0.06)] lg:flex"
           aria-label="Primary"
         >
           {navigation.map((item) => {
@@ -78,7 +78,7 @@ export function SiteHeader() {
                 key={item.id}
                 href={item.href}
                 className={cn(
-                  "relative whitespace-nowrap rounded-full px-2 py-1.5 text-sm transition-colors",
+                  "relative whitespace-nowrap rounded-full px-2 py-1.5 text-sm transition-[color,background-color,transform] duration-200 hover:bg-overlay",
                   isActive ? "text-ink" : "text-muted hover:text-ink",
                 )}
                 aria-current={isActive ? "page" : undefined}

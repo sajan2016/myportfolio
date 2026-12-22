@@ -11,7 +11,7 @@ export function ProfileImage() {
         alt={profile.photo.alt}
         fill
         sizes="(max-width: 767px) 82vw, (max-width: 1023px) 44vw, 32vw"
-        quality={90}
+        quality={75}
         preload
         fetchPriority="high"
         className="portrait-image"
