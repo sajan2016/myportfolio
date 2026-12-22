@@ -1,0 +1,202 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Download, Menu, X } from "lucide-react";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  LogoMark,
+  YouTubeIcon,
+} from "@/components/icons/BrandIcons";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { navigation } from "@/data/navigation";
+import { profile } from "@/data/profile";
+import { cn } from "@/lib/utils";
+
+const socialIcons = {
+  github: GitHubIcon,
+  linkedin: LinkedInIcon,
+  youtube: YouTubeIcon,
+} as const;
+
+export function SiteHeader() {
+  const [activeId, setActiveId] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible?.target.id) {
+          setActiveId(visible.target.id);
+        }
+      },
+      {
+        rootMargin: "-30% 0px -55% 0px",
+        threshold: [0.15, 0.35, 0.6],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-hairline bg-navy-950/80 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between gap-3">
+        <a href="#home" className="flex shrink-0 items-center gap-2 text-ink">
+          <LogoMark className="size-7 text-accent" />
+          <span className="whitespace-nowrap font-display text-sm font-semibold tracking-wide">
+            {profile.name}
+          </span>
+        </a>
+
+        <nav
+          className="hidden items-center gap-0.5 rounded-full border border-hairline bg-navy-900/75 px-1.5 py-1.5 lg:flex"
+          aria-label="Primary"
+        >
+          {navigation.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={cn(
+                  "relative whitespace-nowrap rounded-full px-2 py-1.5 text-sm transition-colors",
+                  isActive ? "text-ink" : "text-muted hover:text-ink",
+                )}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setActiveId(item.id)}
+              >
+                {item.label}
+                <span
+                  className={cn(
+                    "absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-ink transition-opacity",
+                    isActive ? "opacity-100" : "opacity-0",
+                  )}
+                />
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
+          {(
+            [
+              ["github", profile.links.github],
+              ["linkedin", profile.links.linkedin],
+              ["youtube", profile.links.youtube],
+            ] as const
+          ).map(([key, link]) => {
+            const Icon = socialIcons[key];
+            const content = (
+              <span className="inline-flex size-8 items-center justify-center rounded-full border border-hairline text-muted">
+                <Icon className="size-3.5" />
+              </span>
+            );
+
+            if (!link.href) {
+              return (
+                <span
+                  key={key}
+                  title={`${link.label} link pending`}
+                  aria-label={`${link.label} link pending`}
+                >
+                  {content}
+                </span>
+              );
+            }
+
+            return (
+              <a
+                key={key}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={link.label}
+                className="text-muted transition-colors hover:text-ink"
+              >
+                {content}
+              </a>
+            );
+          })}
+          </div>
+
+          <ThemeSwitcher />
+
+          <Button
+            href={profile.links.resume.href || undefined}
+            download
+            disabled={!profile.links.resume.href}
+            variant="light"
+            className="whitespace-nowrap px-3"
+          >
+            Download Resume
+            <Download className="size-3.5" aria-hidden="true" />
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeSwitcher />
+          <button
+            type="button"
+            className="inline-flex size-10 items-center justify-center rounded-lg border border-hairline text-ink"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            <span className="sr-only">Toggle navigation</span>
+          </button>
+        </div>
+      </Container>
+
+      {menuOpen ? (
+        <div
+          id="mobile-navigation"
+          className="border-t border-hairline bg-navy-950 lg:hidden"
+        >
+          <Container className="flex flex-col gap-1 py-4">
+            {navigation.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-overlay hover:text-ink"
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <Button
+              href={profile.links.resume.href || undefined}
+              download
+              disabled={!profile.links.resume.href}
+              variant="light"
+              className="mt-3"
+            >
+              Download Resume
+              <Download className="size-3.5" aria-hidden="true" />
+            </Button>
+          </Container>
+        </div>
+      ) : null}
+    </header>
+  );
+}
