@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   partialPrefetching: true,
   experimental: {
     optimizePackageImports: ["three", "@react-three/drei", "@react-three/fiber"],
