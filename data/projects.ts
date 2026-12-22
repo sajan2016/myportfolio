@@ -12,7 +12,7 @@ export const projects: Project[] = [
       alt: "Snake game board with a green snake and red apple",
     },
     githubUrl: "https://github.com/sajan2016/snakegame",
-    demoUrl: "http://localhost:4010/",
+    demoUrl: "http://sajandev.com/snake",
     detailsHref: "",
     placeholder: false,
   },
