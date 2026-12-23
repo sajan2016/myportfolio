@@ -56,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             src={project.thumbnail.src}
             alt={project.thumbnail.alt}
             fill
-            unoptimized
+            unoptimized={project.thumbnail.src.endsWith(".svg")}
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 240px"
           />

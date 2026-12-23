@@ -39,7 +39,7 @@ export function ProjectsSection() {
                   src={project.thumbnail.src}
                   alt=""
                   fill
-                  unoptimized
+                  unoptimized={project.thumbnail.src.endsWith(".svg")}
                   className="object-cover"
                   sizes="40px"
                   shimmerClassName="rounded-full"

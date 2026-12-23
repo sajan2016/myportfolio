@@ -18,11 +18,11 @@ type ContactScene = {
 };
 
 const CONTACT_SCENES: ContactScene[] = [
-  { id: "constellation", src: "/images/contact-constellation.jpg" },
-  { id: "contact1", src: "/images/contact1.jpeg" },
-  { id: "contact2", src: "/images/contact2.jpeg" },
-  { id: "contact3", src: "/images/contact3.jpeg" },
-  { id: "contact4", src: "/images/contact4.jpeg" },
+  { id: "constellation", src: "/images/contact-constellation.webp" },
+  { id: "contact1", src: "/images/contact1.webp" },
+  { id: "contact2", src: "/images/contact2.webp" },
+  { id: "contact3", src: "/images/contact3.webp" },
+  { id: "contact4", src: "/images/contact4.webp" },
 ];
 
 const HOLD_SECONDS = 3.6;
@@ -53,10 +53,17 @@ export function ContactConstellationAnimation() {
       return;
     }
 
-    CONTACT_SCENES.forEach((scene) => {
-      const image = new window.Image();
-      image.src = scene.src;
-    });
+    let preloaded = false;
+    const preloadScenes = () => {
+      if (preloaded) {
+        return;
+      }
+      preloaded = true;
+      CONTACT_SCENES.forEach((scene) => {
+        const image = new window.Image();
+        image.src = scene.src;
+      });
+    };
 
     const layers = gsap.utils.toArray<HTMLElement>(
       root.querySelectorAll("[data-contact-scene]"),
@@ -178,6 +185,17 @@ export function ContactConstellationAnimation() {
       };
     }, root);
 
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          preloadScenes();
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "240px 0px" },
+    );
+    preloadObserver.observe(root);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
@@ -186,6 +204,9 @@ export function ContactConstellationAnimation() {
       { threshold: 0.15, rootMargin: "40px 0px" },
     );
     observer.observe(root);
+    if (visible) {
+      preloadScenes();
+    }
 
     const onVisibility = () => {
       pageActive = document.visibilityState === "visible";
@@ -194,6 +215,7 @@ export function ContactConstellationAnimation() {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      preloadObserver.disconnect();
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       ctx.revert();

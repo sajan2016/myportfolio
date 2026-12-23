@@ -17,7 +17,7 @@ export const profile: Profile = {
     {
       id: "office",
       background: {
-        src: "/images/office_bg.png",
+        src: "/images/office_bg.webp",
         alt: "",
         width: 1672,
         height: 941,
@@ -25,14 +25,14 @@ export const profile: Profile = {
       figure: {
         src: "/images/office_sajan.png",
         alt: "Sajan Gurung working from an office desk",
-        width: 1312,
-        height: 1199,
+        width: 1200,
+        height: 1097,
       },
     },
     {
       id: "remote",
       background: {
-        src: "/images/remote_bg.png",
+        src: "/images/remote_bg.webp",
         alt: "",
         width: 1672,
         height: 941,
@@ -40,8 +40,8 @@ export const profile: Profile = {
       figure: {
         src: "/images/remote_sajan.png",
         alt: "Sajan Gurung working remotely from a home office",
-        width: 1473,
-        height: 1068,
+        width: 1280,
+        height: 928,
       },
     },
   ],

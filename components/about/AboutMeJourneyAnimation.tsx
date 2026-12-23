@@ -22,32 +22,32 @@ const JOURNEY_STAGES: JourneyStage[] = [
     src: "/images/think.png",
     alt: "Software engineer thinking through a technical problem",
     caption: "Think. Understand. Innovate.",
-    width: 1145,
-    height: 1374,
+    width: 833,
+    height: 1000,
   },
   {
     id: "plan",
     src: "/images/plan.png",
     alt: "Software engineer planning architecture and delivery",
     caption: "Design. Architect. Strategize.",
-    width: 1350,
-    height: 1165,
+    width: 1159,
+    height: 1000,
   },
   {
     id: "code",
     src: "/images/coding.png",
     alt: "Software engineer coding with GitHub Copilot, Claude, and Cursor",
     caption: "Build Smarter. Code with AI.",
-    width: 1536,
-    height: 1024,
+    width: 1100,
+    height: 733,
   },
   {
     id: "review",
     src: "/images/review.png",
     alt: "Software engineer reviewing and validating implementation",
     caption: "Review. Validate. Take Ownership.",
-    width: 1536,
-    height: 1024,
+    width: 1100,
+    height: 733,
   },
 ];
 
@@ -146,10 +146,17 @@ export function AboutMeJourneyAnimation() {
       return;
     }
 
-    JOURNEY_STAGES.forEach((stage) => {
-      const image = new window.Image();
-      image.src = stage.src;
-    });
+    let preloaded = false;
+    const preloadStages = () => {
+      if (preloaded) {
+        return;
+      }
+      preloaded = true;
+      JOURNEY_STAGES.forEach((stage) => {
+        const image = new window.Image();
+        image.src = stage.src;
+      });
+    };
 
     const slides = gsap.utils.toArray<HTMLElement>(
       root.querySelectorAll("[data-journey-slide]"),
@@ -408,6 +415,17 @@ export function AboutMeJourneyAnimation() {
       };
     }, root);
 
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          preloadStages();
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "240px 0px" },
+    );
+    preloadObserver.observe(root);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
@@ -416,6 +434,9 @@ export function AboutMeJourneyAnimation() {
       { threshold: 0.2, rootMargin: "40px 0px" },
     );
     observer.observe(root);
+    if (visible) {
+      preloadStages();
+    }
 
     const onVisibility = () => {
       pageActive = document.visibilityState === "visible";
@@ -424,6 +445,7 @@ export function AboutMeJourneyAnimation() {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      preloadObserver.disconnect();
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       ctx.revert();
@@ -457,6 +479,7 @@ export function AboutMeJourneyAnimation() {
                   sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 24vw"
                   quality={75}
                   preload={index === 0}
+                  loading={index === 0 ? undefined : "lazy"}
                   className="about-journey__image"
                 />
               </div>

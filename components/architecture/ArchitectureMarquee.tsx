@@ -16,7 +16,7 @@ function ArchitecturePanels({ decorative = false }: { decorative?: boolean }) {
             alt={decorative ? "" : item.alt}
             width={item.width}
             height={item.height}
-            loading="eager"
+            loading="lazy"
             sizes="(max-width: 767px) 280px, (max-width: 1199px) 420px, 480px"
             className="architecture-marquee__image"
           />

@@ -25,7 +25,7 @@ export const projects: Project[] = [
       "Placeholder content. Do not treat this card as a completed public product.",
     stack: ["React", "jotai","Data Driven Form","TypeScript","Materail UI"],
     thumbnail: {
-      src: "/images/dynamicform.png",
+      src: "/images/dynamicform.webp",
       alt: "Dynamic form",
     },
     githubUrl: "https://github.com/sajan2016/dynamicform",
