@@ -3,10 +3,11 @@
 import { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ShimmerImage } from "@/components/ui/ShimmerImage";
-import aiengineeringImage from "@/public/images/aiengineering.png";
-import aitoolImage from "@/public/images/aitool.png";
-import backendImage from "@/public/images/backend.png";
-import frontendImage from "@/public/images/frontend.png";
+import { loadOptimizedImages } from "@/lib/load-optimized-images";
+import aiengineeringImage from "@/public/images/aiengineering.webp";
+import aitoolImage from "@/public/images/aitool.webp";
+import backendImage from "@/public/images/backend.webp";
+import frontendImage from "@/public/images/frontend.webp";
 import "./TechStackAnimation.css";
 
 type TechStackScene = {
@@ -69,7 +70,7 @@ export function TechStackAnimation() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [incomingIndex, setIncomingIndex] = useState<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [pageActive, setPageActive] = useState(true);
 
   const currentIndex = reducedMotion ? 0 : activeIndex;
@@ -100,6 +101,15 @@ export function TechStackAnimation() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node || !visible) {
+      return;
+    }
+
+    loadOptimizedImages(node);
+  }, [visible, announcedIndex]);
 
   useEffect(() => {
     const onVisibility = () => {
@@ -158,13 +168,7 @@ export function TechStackAnimation() {
                 fill
                 sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 32vw"
                 quality={75}
-                loading={
-                  index === 0 ||
-                  index === announcedIndex ||
-                  index === (announcedIndex + 1) % SCENE_COUNT
-                    ? "eager"
-                    : "lazy"
-                }
+                loading="lazy"
                 className="tech-stack-animation__image"
               />
             </div>

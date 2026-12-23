@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ShimmerImage } from "@/components/ui/ShimmerImage";
 import { profile } from "@/data/profile";
+import { scheduleOptimizedImageLoad } from "@/lib/load-optimized-images";
 import type { WorkplaceSceneId } from "@/types";
 import "./WorkplaceSceneAnimation.css";
 
@@ -35,12 +36,7 @@ export function WorkplaceScene({ children }: WorkplaceSceneRootProps) {
       return;
     }
 
-    profile.workplaceScenes.forEach((scene) => {
-      const background = new window.Image();
-      background.src = scene.background.src;
-      const figure = new window.Image();
-      figure.src = scene.figure.src;
-    });
+    const cancelWarmImages = scheduleOptimizedImageLoad(root);
 
     const layers = gsap.utils.toArray<HTMLElement>(
       root.querySelectorAll("[data-workplace-scene]"),
@@ -174,6 +170,7 @@ export function WorkplaceScene({ children }: WorkplaceSceneRootProps) {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      cancelWarmImages();
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       ctx.revert();
@@ -206,6 +203,7 @@ export function WorkplaceSceneBackgrounds() {
             quality={75}
             preload={index === 0}
             fetchPriority={index === 0 ? "high" : "low"}
+            loading={index === 0 ? undefined : "lazy"}
             className="workplace-scene__bg-image"
             shimmerClassName="workplace-scene__bg-shimmer"
           />
@@ -236,6 +234,7 @@ export function WorkplaceSceneFigures() {
             quality={75}
             preload={index === 0}
             fetchPriority={index === 0 ? "high" : "low"}
+            loading={index === 0 ? undefined : "lazy"}
             className="workplace-scene__figure-image"
             shimmerClassName="workplace-scene__figure-shimmer"
           />

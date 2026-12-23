@@ -31,7 +31,7 @@ export default function ViewSystemDesignPage() {
           />
         </div>
         <div className="grid gap-4">
-          {architectureShowcase.map((item) => (
+          {architectureShowcase.map((item, index) => (
             <Panel key={item.id} className="overflow-hidden p-4 sm:p-5">
               <h2 className="mb-3 font-display text-lg font-semibold tracking-tight text-ink">
                 {item.company}
@@ -42,7 +42,8 @@ export default function ViewSystemDesignPage() {
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  loading="lazy"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
                   sizes="(max-width: 768px) 100vw, 1100px"
                   className="h-auto w-full object-contain"
                 />

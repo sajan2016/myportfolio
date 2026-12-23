@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ShimmerImage } from "@/components/ui/ShimmerImage";
+import { loadOptimizedImages } from "@/lib/load-optimized-images";
 import "./ContactConstellationAnimation.css";
 
 type ContactSceneId =
@@ -53,16 +54,13 @@ export function ContactConstellationAnimation() {
       return;
     }
 
-    let preloaded = false;
-    const preloadScenes = () => {
-      if (preloaded) {
+    let warmed = false;
+    const warmScenes = () => {
+      if (warmed) {
         return;
       }
-      preloaded = true;
-      CONTACT_SCENES.forEach((scene) => {
-        const image = new window.Image();
-        image.src = scene.src;
-      });
+      warmed = true;
+      loadOptimizedImages(root);
     };
 
     const layers = gsap.utils.toArray<HTMLElement>(
@@ -188,7 +186,7 @@ export function ContactConstellationAnimation() {
     const preloadObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          preloadScenes();
+          warmScenes();
           preloadObserver.disconnect();
         }
       },
@@ -205,7 +203,7 @@ export function ContactConstellationAnimation() {
     );
     observer.observe(root);
     if (visible) {
-      preloadScenes();
+      warmScenes();
     }
 
     const onVisibility = () => {
@@ -237,9 +235,8 @@ export function ContactConstellationAnimation() {
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             quality={75}
-            preload={index === 0}
-            fetchPriority={index === 0 ? "high" : "low"}
-            loading={index === 0 ? undefined : "lazy"}
+            loading="lazy"
+            fetchPriority="low"
             className="contact-constellation__image"
             shimmerClassName="contact-constellation__shimmer"
             data-contact-image={scene.id}

@@ -23,7 +23,7 @@ export const profile: Profile = {
         height: 941,
       },
       figure: {
-        src: "/images/office_sajan.png",
+        src: "/images/office_sajan.webp",
         alt: "Sajan Gurung working from an office desk",
         width: 1200,
         height: 1097,
@@ -38,7 +38,7 @@ export const profile: Profile = {
         height: 941,
       },
       figure: {
-        src: "/images/remote_sajan.png",
+        src: "/images/remote_sajan.webp",
         alt: "Sajan Gurung working remotely from a home office",
         width: 1280,
         height: 928,

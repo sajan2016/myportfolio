@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ShimmerImage } from "@/components/ui/ShimmerImage";
+import { loadOptimizedImages } from "@/lib/load-optimized-images";
 import "./AboutMeJourneyAnimation.css";
 
 type JourneyStageId = "think" | "plan" | "code" | "review";
@@ -19,7 +20,7 @@ type JourneyStage = {
 const JOURNEY_STAGES: JourneyStage[] = [
   {
     id: "think",
-    src: "/images/think.png",
+    src: "/images/think.webp",
     alt: "Software engineer thinking through a technical problem",
     caption: "Think. Understand. Innovate.",
     width: 833,
@@ -27,7 +28,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
   },
   {
     id: "plan",
-    src: "/images/plan.png",
+    src: "/images/plan.webp",
     alt: "Software engineer planning architecture and delivery",
     caption: "Design. Architect. Strategize.",
     width: 1159,
@@ -35,7 +36,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
   },
   {
     id: "code",
-    src: "/images/coding.png",
+    src: "/images/coding.webp",
     alt: "Software engineer coding with GitHub Copilot, Claude, and Cursor",
     caption: "Build Smarter. Code with AI.",
     width: 1100,
@@ -43,7 +44,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
   },
   {
     id: "review",
-    src: "/images/review.png",
+    src: "/images/review.webp",
     alt: "Software engineer reviewing and validating implementation",
     caption: "Review. Validate. Take Ownership.",
     width: 1100,
@@ -146,16 +147,13 @@ export function AboutMeJourneyAnimation() {
       return;
     }
 
-    let preloaded = false;
-    const preloadStages = () => {
-      if (preloaded) {
+    let warmed = false;
+    const warmStages = () => {
+      if (warmed) {
         return;
       }
-      preloaded = true;
-      JOURNEY_STAGES.forEach((stage) => {
-        const image = new window.Image();
-        image.src = stage.src;
-      });
+      warmed = true;
+      loadOptimizedImages(root);
     };
 
     const slides = gsap.utils.toArray<HTMLElement>(
@@ -418,7 +416,7 @@ export function AboutMeJourneyAnimation() {
     const preloadObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          preloadStages();
+          warmStages();
           preloadObserver.disconnect();
         }
       },
@@ -435,7 +433,7 @@ export function AboutMeJourneyAnimation() {
     );
     observer.observe(root);
     if (visible) {
-      preloadStages();
+      warmStages();
     }
 
     const onVisibility = () => {
@@ -478,8 +476,7 @@ export function AboutMeJourneyAnimation() {
                   fill
                   sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 24vw"
                   quality={75}
-                  preload={index === 0}
-                  loading={index === 0 ? undefined : "lazy"}
+                  loading="lazy"
                   className="about-journey__image"
                 />
               </div>
