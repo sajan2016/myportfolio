@@ -1,88 +1,65 @@
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { GitHubIcon } from "@/components/icons/BrandIcons";
+import Link from "next/link";
+import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ShimmerImage } from "@/components/ui/ShimmerImage";
 import { Panel } from "@/components/ui/Panel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { TiltCard } from "@/components/ui/TiltCard";
-import { projects } from "@/data/projects";
+import { FEATURED_PROJECT_LIMIT, projects } from "@/data/projects";
 
 export function ProjectsSection() {
-  return (
-    <Panel id="projects" className="section-anchor p-5">
-      <div className="flex items-center justify-between gap-3">
-        <SectionTitle>Featured Projects</SectionTitle>
-        <a href="#projects" className="text-xs text-accent-strong hover:text-ink">
-          View All Projects →
-        </a>
-      </div>
-      <div className="mt-4 grid gap-3 md:grid-cols-3">
-        {projects.map((project) => {
-          const demoUrl = project.demoUrl.trim();
-          const githubUrl = project.githubUrl.trim();
+  const featuredProjects = projects.slice(0, FEATURED_PROJECT_LIMIT);
+  const remainingProjects = projects.slice(FEATURED_PROJECT_LIMIT);
+  const remainingCount = remainingProjects.length;
 
-          return (
-            <TiltCard
-              key={project.id}
-              className={`project-card${demoUrl ? " cursor-pointer" : ""}`}
-              intensity={9}
-            >
-              <article className="relative overflow-hidden rounded-xl">
-                {demoUrl ? (
-                  <a
-                    href={demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute inset-0 z-[1]"
-                    aria-label={`Open demo for ${project.title}`}
-                  />
-                ) : null}
-                <div className="project-card__media relative aspect-[16/9] bg-navy-800">
-                  <Image
-                    src={project.thumbnail.src}
-                    alt={project.thumbnail.alt}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 240px"
-                  />
-                </div>
-                <div className="p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-ink">{project.title}</h3>
-                    <div className="relative z-[2] flex items-center gap-1.5">
-                      {githubUrl ? (
-                        <a
-                          href={githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted hover:text-ink"
-                          aria-label={`Open GitHub for ${project.title}`}
-                        >
-                          <GitHubIcon className="size-4" />
-                        </a>
-                      ) : null}
-                      <ArrowUpRight className="size-4 text-muted" />
-                    </div>
-                  </div>
-                  <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted">
-                    {project.description}
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {project.stack.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-full border border-line px-2 py-0.5 text-[10px] text-muted"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </TiltCard>
-          );
-        })}
+  return (
+    <Panel id="projects" className="section-anchor flex h-full flex-col p-5">
+      <div className="flex">
+        <SectionTitle>Featured Projects</SectionTitle>
       </div>
+
+      <div className="flex flex-1 items-center py-4">
+        <div className="mx-auto grid w-full max-w-5xl gap-3 md:grid-cols-3">
+          {featuredProjects.map((project, index) => (
+            <ProjectCard key={`${project.id}-${index}`} project={project} />
+          ))}
+        </div>
+      </div>
+
+      {remainingCount > 0 ? (
+        <Link
+          href="/projects"
+          className="mt-auto flex flex-col items-center gap-3 rounded-xl border border-line bg-navy-950/40 px-4 py-4 text-center transition-colors hover:border-accent/40 hover:bg-overlay"
+        >
+          <div className="flex items-center justify-center">
+            {remainingProjects.slice(0, 5).map((project, index) => (
+              <span
+                key={`${project.id}-more-${index}`}
+                className="relative -ml-2 size-10 overflow-hidden rounded-full border-2 border-navy-900 bg-navy-800 first:ml-0"
+              >
+                <ShimmerImage
+                  src={project.thumbnail.src}
+                  alt=""
+                  fill
+                  unoptimized
+                  className="object-cover"
+                  sizes="40px"
+                  shimmerClassName="rounded-full"
+                />
+              </span>
+            ))}
+            {remainingCount > 5 ? (
+              <span className="-ml-2 inline-flex size-10 items-center justify-center rounded-full border-2 border-navy-900 bg-navy-800 text-[10px] font-semibold text-ink">
+                +{remainingCount - 5}
+              </span>
+            ) : null}
+          </div>
+          <p className="text-sm font-medium text-ink">
+            {remainingCount} more {remainingCount === 1 ? "project" : "projects"}
+          </p>
+          <span className="text-xs text-accent-strong">
+            View all {projects.length} projects →
+          </span>
+        </Link>
+      ) : null}
     </Panel>
   );
 }

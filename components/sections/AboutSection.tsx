@@ -1,5 +1,5 @@
 import { BriefcaseBusiness, GraduationCap, Heart, MapPin } from "lucide-react";
-import { GlassCube3D } from "@/components/about/GlassCube3D";
+import { AboutMeJourneyAnimation } from "@/components/about/AboutMeJourneyAnimation";
 import { Panel } from "@/components/ui/Panel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { profile } from "@/data/profile";
@@ -10,8 +10,8 @@ export function AboutSection() {
   return (
     <Panel id="about" className="section-anchor p-5">
       <SectionTitle>{profile.about.title}</SectionTitle>
-      <div className="mt-4 grid gap-5 md:grid-cols-[1.1fr_0.9fr]">
-        <div>
+      <div className="mt-4 grid gap-5 md:grid-cols-[1fr_1.05fr]">
+        <div className="min-w-0">
           {profile.about.paragraphs.map((paragraph) => (
             <p key={paragraph} className="mb-3 text-sm leading-6 text-muted">
               {paragraph}
@@ -31,8 +31,8 @@ export function AboutSection() {
             })}
           </ul>
         </div>
-        <div className="about-visual relative min-h-64 overflow-hidden rounded-xl border border-line">
-          <GlassCube3D />
+        <div className="about-visual relative min-h-64 min-w-0">
+          <AboutMeJourneyAnimation />
         </div>
       </div>
     </Panel>

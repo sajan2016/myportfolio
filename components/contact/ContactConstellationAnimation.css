@@ -1,0 +1,50 @@
+.contact-constellation {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contact-constellation__layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.contact-constellation__layer[data-contact-scene="constellation"] {
+  visibility: visible;
+}
+
+.contact-constellation__image,
+.contact-constellation__shimmer {
+  object-fit: cover;
+  opacity: var(--contact-image-opacity);
+  mix-blend-mode: var(--contact-image-blend);
+  filter: var(--contact-image-filter);
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-constellation__shimmer {
+  inset: 0;
+  border-radius: 0;
+}
+
+.contact-constellation__layer[data-contact-scene="constellation"] .contact-constellation__image,
+.contact-constellation__layer[data-contact-scene="contact2"] .contact-constellation__image,
+.contact-constellation__layer[data-contact-scene="contact3"] .contact-constellation__image,
+.contact-constellation__layer[data-contact-scene="contact4"] .contact-constellation__image {
+  object-position: right center;
+}
+
+.contact-constellation__layer[data-contact-scene="contact1"] .contact-constellation__image {
+  object-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-constellation__layer {
+    transition: none;
+    transform: none;
+  }
+}

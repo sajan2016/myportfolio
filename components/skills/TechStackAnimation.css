@@ -1,0 +1,77 @@
+.tech-stack-animation {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.tech-stack-animation__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.tech-stack-animation__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.96);
+  transition:
+    opacity 800ms ease-in-out,
+    transform 800ms ease-in-out;
+  pointer-events: none;
+}
+
+.tech-stack-animation__slide[data-state="current"] {
+  z-index: 1;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.tech-stack-animation__slide[data-state="leaving"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.97);
+}
+
+.tech-stack-animation__slide[data-state="entering"] {
+  z-index: 2;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.tech-stack-animation__image {
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .tech-stack-animation__slide {
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+
+  .tech-stack-animation__slide[data-state="leaving"] {
+    transform: translate3d(0, 6px, 0) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-stack-animation__slide {
+    transition: none;
+    transform: none;
+  }
+
+  .tech-stack-animation__slide[data-state="leaving"],
+  .tech-stack-animation__slide[data-state="entering"],
+  .tech-stack-animation__slide[data-state="idle"] {
+    opacity: 0;
+  }
+
+  .tech-stack-animation__slide[data-state="current"] {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,62 @@
+.workplace-scene {
+  position: relative;
+  isolation: isolate;
+}
+
+.workplace-scene__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.workplace-scene__bg[data-workplace-scene="office"] {
+  visibility: visible;
+}
+
+.workplace-scene__bg-image,
+.workplace-scene__bg-shimmer {
+  object-fit: cover;
+  object-position: center;
+}
+
+.workplace-scene__bg-shimmer {
+  inset: 0;
+  border-radius: 0;
+}
+
+.workplace-scene__figure {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.workplace-scene__figure[data-workplace-scene="office"] {
+  visibility: visible;
+}
+
+.workplace-scene__figure-image {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.28));
+}
+
+/* remote_sajan is wider than office_sajan, so contain shrinks it in the tall desktop column */
+@media (min-width: 1200px) {
+  .workplace-scene__figure[data-workplace-scene="remote"] .workplace-scene__figure-image {
+    transform: scale(1.24);
+    transform-origin: center bottom;
+  }
+}
+
+.workplace-scene__figure-shimmer {
+  inset: 12% 10% 6%;
+  border-radius: 1.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workplace-scene__bg,
+  .workplace-scene__figure {
+    transition: none;
+  }
+}

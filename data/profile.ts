@@ -9,6 +9,42 @@ export const profile: Profile = {
   positioning: "Full-Stack Engineer | Tech Lead",
   intro:
     "I design, build and scale web and mobile applications using React, React Native, Next.js and Node.js. Passionate about clean architecture, developer productivity and building AI-powered solutions.",
+  availability: {
+    status: "Open to opportunities",
+    modes: ["Remote", "Hybrid", "On-site"],
+  },
+  workplaceScenes: [
+    {
+      id: "office",
+      background: {
+        src: "/images/office_bg.png",
+        alt: "",
+        width: 1672,
+        height: 941,
+      },
+      figure: {
+        src: "/images/office_sajan.png",
+        alt: "Sajan Gurung working from an office desk",
+        width: 1312,
+        height: 1199,
+      },
+    },
+    {
+      id: "remote",
+      background: {
+        src: "/images/remote_bg.png",
+        alt: "",
+        width: 1672,
+        height: 941,
+      },
+      figure: {
+        src: "/images/remote_sajan.png",
+        alt: "Sajan Gurung working remotely from a home office",
+        width: 1473,
+        height: 1068,
+      },
+    },
+  ],
   about: {
     title: "About Me",
     paragraphs: [
@@ -77,8 +113,10 @@ export const profile: Profile = {
     },
     resume: {
       label: "Download Resume",
-      href: "",
-      placeholder: true,
+      href: "/resume/Sajan-Gurung-Fullstack-Software-Engineer-Resume.pdf",
+      fileName: "Sajan-Gurung-Fullstack-Software-Engineer-Resume.pdf",
+      tooltip: "Download my latest resume",
+      placeholder: false,
     },
   },
   contactCta: {

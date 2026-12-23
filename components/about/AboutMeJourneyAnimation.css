@@ -1,0 +1,309 @@
+.about-journey {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 18.5rem;
+  overflow: hidden;
+}
+
+.about-journey__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+.about-journey__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  visibility: hidden;
+}
+
+.about-journey__slide[data-journey-slide="think"] {
+  visibility: visible;
+}
+
+.about-journey__media {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.about-journey__figure {
+  position: absolute;
+  inset: 0.15rem 0.2rem 0.1rem;
+}
+
+.about-journey__figure--think {
+  inset: 0 8% 0;
+}
+
+.about-journey__figure--plan {
+  inset: 2% 1% 0;
+}
+
+.about-journey__figure--code,
+.about-journey__figure--review {
+  inset: 4% 0 0;
+}
+
+.about-journey__image {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-journey__caption {
+  position: relative;
+  z-index: 2;
+  margin: 0.45rem 0 0;
+  padding: 0 0.35rem;
+  color: var(--theme-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.about-journey__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.about-journey__chip,
+.about-journey__tool,
+.about-journey__complete,
+.about-journey__check {
+  border: 1px solid var(--theme-line);
+  background: color-mix(in oklab, var(--theme-navy-900) 82%, transparent);
+  color: var(--theme-ink);
+  box-shadow: 0 8px 18px color-mix(in oklab, var(--theme-navy-950) 18%, transparent);
+}
+
+.about-journey__chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  padding: 0.18rem 0.38rem;
+  border-radius: 999px;
+  color: var(--theme-accent-strong);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.about-journey__fx--think .about-journey__chip:nth-child(1) {
+  top: 8%;
+  left: 4%;
+}
+
+.about-journey__fx--think .about-journey__chip:nth-child(2) {
+  top: 18%;
+  right: 3%;
+}
+
+.about-journey__fx--think .about-journey__chip:nth-child(3) {
+  top: 42%;
+  left: 2%;
+}
+
+.about-journey__node {
+  position: absolute;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: var(--theme-electric-bright);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--theme-electric) 45%, transparent);
+}
+
+.about-journey__node--sm {
+  width: 0.32rem;
+  height: 0.32rem;
+  background: var(--theme-accent);
+}
+
+.about-journey__fx--think .about-journey__node:nth-child(4) {
+  top: 12%;
+  right: 16%;
+}
+
+.about-journey__fx--think .about-journey__node:nth-child(5) {
+  top: 34%;
+  right: 6%;
+}
+
+.about-journey__diagram {
+  position: absolute;
+  top: 6%;
+  right: 2%;
+  width: min(38%, 7.2rem);
+  height: auto;
+  overflow: visible;
+}
+
+.about-journey__link {
+  stroke: var(--theme-electric);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-journey__diagram-node {
+  fill: var(--theme-navy-900);
+  stroke: var(--theme-accent);
+  stroke-width: 1.6;
+}
+
+.about-journey__fx--plan .about-journey__chip:nth-child(2) {
+  top: 10%;
+  left: 3%;
+}
+
+.about-journey__fx--plan .about-journey__chip:nth-child(3) {
+  bottom: 18%;
+  left: 4%;
+}
+
+.about-journey__tools {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.28rem;
+  width: calc(100% - 0.4rem);
+  transform: translateX(-50%);
+}
+
+.about-journey__tool {
+  padding: 0.16rem 0.4rem;
+  border-radius: 999px;
+  color: var(--theme-ink);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.about-journey__editor {
+  position: absolute;
+  right: 3%;
+  bottom: 8%;
+  display: grid;
+  gap: 0.22rem;
+  width: min(42%, 7.4rem);
+  padding: 0.4rem 0.45rem;
+  border: 1px solid var(--theme-line);
+  border-radius: 0.55rem;
+  background: color-mix(in oklab, var(--theme-navy-900) 84%, transparent);
+}
+
+.about-journey__code-line {
+  display: block;
+  height: 0.22rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--theme-electric) 72%, var(--theme-ink));
+}
+
+.about-journey__code-line--mid {
+  width: 78%;
+  background: color-mix(in oklab, var(--theme-accent) 70%, var(--theme-ink));
+}
+
+.about-journey__code-line--short {
+  width: 54%;
+}
+
+.about-journey__complete {
+  margin-top: 0.12rem;
+  padding: 0.12rem 0.28rem;
+  border-radius: 0.35rem;
+  color: var(--theme-accent-strong);
+  font-size: 0.52rem;
+  font-weight: 600;
+}
+
+.about-journey__highlights {
+  position: absolute;
+  top: 42%;
+  left: 4%;
+  display: grid;
+  gap: 0.28rem;
+  width: min(34%, 5.6rem);
+}
+
+.about-journey__highlight {
+  display: block;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--theme-accent) 55%, transparent);
+}
+
+.about-journey__checklist {
+  position: absolute;
+  right: 2%;
+  bottom: 6%;
+  display: grid;
+  gap: 0.18rem;
+  max-width: 48%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-journey__check {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.16rem 0.38rem;
+  border-radius: 0.4rem;
+  font-size: 0.54rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.about-journey__check-mark {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--theme-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--theme-accent) 18%, transparent);
+}
+
+@media (max-width: 767px) {
+  .about-journey {
+    min-height: 20rem;
+  }
+
+  .about-journey__caption {
+    font-size: 0.84rem;
+  }
+
+  .about-journey__chip,
+  .about-journey__tool,
+  .about-journey__check {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-journey__slide:not(:first-child) {
+    visibility: hidden;
+  }
+}

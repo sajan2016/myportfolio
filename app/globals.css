@@ -470,27 +470,33 @@ html[data-appearance="dark"] {
   --portrait-halo: color-mix(in oklab, var(--theme-accent) 28%, transparent);
   --portrait-ground: rgb(0 0 0 / 0.38);
   --portrait-edge: var(--theme-navy-950);
-  --hero-ambient:
+  --portfolio-banner-ambient:
     radial-gradient(
       circle at 50% 42%,
       color-mix(in oklab, var(--theme-accent) 16%, transparent),
       transparent 42%
     );
-  --hero-overlay:
+  --portfolio-banner-overlay:
     linear-gradient(
       180deg,
-      var(--theme-navy-950) 0%,
-      color-mix(in oklab, var(--theme-navy-950) 28%, transparent) 22%,
-      transparent 48%
+      color-mix(in oklab, var(--theme-navy-950) 62%, transparent) 0%,
+      color-mix(in oklab, var(--theme-navy-950) 18%, transparent) 16%,
+      transparent 38%
     ),
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--theme-navy-950) 42%, transparent) 0%,
-      transparent 28%,
-      transparent 72%,
-      color-mix(in oklab, var(--theme-navy-950) 28%, transparent) 100%
+      color-mix(in oklab, var(--theme-navy-950) 78%, transparent) 0%,
+      color-mix(in oklab, var(--theme-navy-950) 46%, transparent) 24%,
+      color-mix(in oklab, var(--theme-navy-950) 10%, transparent) 46%,
+      color-mix(in oklab, var(--theme-navy-950) 22%, transparent) 74%,
+      color-mix(in oklab, var(--theme-navy-950) 64%, transparent) 100%
     ),
-    var(--hero-ambient);
+    linear-gradient(
+      180deg,
+      transparent 70%,
+      color-mix(in oklab, var(--theme-navy-950) 42%, transparent) 100%
+    ),
+    var(--portfolio-banner-ambient);
   --contact-image-opacity: 1;
   --contact-image-blend: normal;
   --contact-image-filter: none;
@@ -511,27 +517,33 @@ html[data-appearance="light"] {
   --portrait-halo: color-mix(in oklab, var(--theme-accent) 16%, transparent);
   --portrait-ground: color-mix(in oklab, var(--theme-ink) 14%, transparent);
   --portrait-edge: var(--theme-navy-950);
-  --hero-ambient:
+  --portfolio-banner-ambient:
     radial-gradient(
       circle at 50% 40%,
       rgb(196 181 253 / 0.22),
       transparent 44%
     );
-  --hero-overlay:
+  --portfolio-banner-overlay:
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--theme-navy-950) 88%, white) 0%,
-      color-mix(in oklab, var(--theme-navy-950) 42%, transparent) 28%,
-      transparent 52%
+      color-mix(in oklab, var(--theme-navy-950) 70%, white) 0%,
+      color-mix(in oklab, var(--theme-navy-950) 28%, transparent) 18%,
+      transparent 40%
     ),
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--theme-navy-950) 55%, transparent) 0%,
-      transparent 30%,
-      transparent 70%,
-      color-mix(in oklab, var(--theme-navy-950) 38%, transparent) 100%
+      color-mix(in oklab, white 92%, var(--theme-navy-950)) 0%,
+      color-mix(in oklab, white 72%, transparent) 28%,
+      color-mix(in oklab, white 22%, transparent) 48%,
+      color-mix(in oklab, white 42%, transparent) 76%,
+      color-mix(in oklab, white 80%, var(--theme-navy-950)) 100%
     ),
-    var(--hero-ambient);
+    linear-gradient(
+      180deg,
+      transparent 68%,
+      color-mix(in oklab, white 55%, transparent) 100%
+    ),
+    var(--portfolio-banner-ambient);
   --contact-image-opacity: 1;
   --contact-image-blend: normal;
   --contact-image-filter: none;
@@ -583,12 +595,21 @@ body {
   scroll-margin-top: 5.5rem;
 }
 
-.hero-section {
+.portfolio-banner-section {
   min-height: 0;
   overflow-x: clip;
 }
 
-.hero-container {
+.workplace-figure-container {
+  position: relative;
+  display: block;
+  width: min(100%, 26rem);
+  max-width: 100%;
+  aspect-ratio: 1473 / 1068;
+  flex-shrink: 1;
+}
+
+.portfolio-banner-container {
   display: grid;
   width: min(100% - 2rem, 1400px);
   margin-inline: auto;
@@ -603,20 +624,83 @@ body {
   padding-block: 1.75rem 1.5rem;
 }
 
-.hero-left {
+.portfolio-banner-left {
   display: contents;
 }
 
-.hero-copy {
+.portfolio-banner-copy {
   grid-area: copy;
   max-width: 34rem;
 }
 
-.hero-intro {
+.portfolio-banner-copy,
+.portfolio-banner-stats {
+  text-shadow: 0 1px 14px color-mix(in oklab, var(--theme-navy-950) 62%, transparent);
+}
+
+html[data-appearance="light"] .portfolio-banner-copy,
+html[data-appearance="light"] .portfolio-banner-stats {
+  text-shadow: 0 1px 12px rgb(255 255 255 / 0.72);
+}
+
+.portfolio-banner-intro {
   max-width: 28rem;
 }
 
-.hero-visual {
+.portfolio-banner-availability {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 0.85rem;
+  text-shadow: none;
+}
+
+.portfolio-banner-availability__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #b7e4c7;
+  border-radius: 999px;
+  background: #e8f8ee;
+  padding: 0.34rem 0.82rem 0.34rem 0.68rem;
+  color: #14532d;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.portfolio-banner-availability__dot {
+  width: 0.52rem;
+  height: 0.52rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgb(34 197 94 / 0.16);
+}
+
+.portfolio-banner-availability__divider {
+  width: 1px;
+  height: 1.15rem;
+  flex-shrink: 0;
+  background: color-mix(in oklab, var(--theme-muted) 55%, transparent);
+}
+
+.portfolio-banner-availability__modes {
+  color: var(--theme-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+html[data-appearance="light"] .portfolio-banner-availability__divider {
+  background: rgb(148 163 184 / 0.72);
+}
+
+.portfolio-banner-visual {
   grid-area: visual;
   position: relative;
   z-index: 2;
@@ -629,27 +713,27 @@ body {
   isolation: isolate;
 }
 
-.hero-cards {
+.portfolio-banner-cards {
   grid-area: cards;
   display: grid;
   gap: 0.7rem;
 }
 
-.hero-actions {
+.portfolio-banner-actions {
   grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-.hero-stats {
+.portfolio-banner-stats {
   grid-area: stats;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.hero-card {
+.portfolio-banner-card {
   display: flex;
   min-height: 4.15rem;
   align-items: center;
@@ -667,25 +751,25 @@ body {
     transform 220ms ease;
 }
 
-.hero-card:hover {
+.portfolio-banner-card:hover {
   border-color: color-mix(in oklab, var(--theme-accent) 42%, var(--theme-hairline));
   box-shadow:
     0 16px 32px rgb(15 23 42 / 0.1),
     0 0 24px color-mix(in oklab, var(--theme-accent) 18%, transparent);
 }
 
-.hero-card__chevron {
+.portfolio-banner-card__chevron {
   flex-shrink: 0;
   color: var(--theme-muted);
   transition: transform 220ms ease, color 220ms ease;
 }
 
-.hero-card:hover .hero-card__chevron {
+.portfolio-banner-card:hover .portfolio-banner-card__chevron {
   color: var(--theme-accent-strong);
   transform: translateX(2px);
 }
 
-.hero-card__icon {
+.portfolio-banner-card__icon {
   display: inline-flex;
   width: 2.25rem;
   height: 2.25rem;
@@ -696,7 +780,8 @@ body {
   background: color-mix(in oklab, var(--theme-navy-950) 82%, transparent);
 }
 
-.hero-decor {
+.portfolio-banner-decor {
+  overflow: hidden;
   background: var(--background);
 }
 
@@ -705,8 +790,35 @@ body {
   background: var(--background);
 }
 
-.hero-overlay {
-  background: var(--hero-overlay);
+.portfolio-banner-overlay {
+  z-index: 1;
+  background: var(--portfolio-banner-overlay);
+}
+
+@media (max-width: 767px) {
+  .portfolio-banner-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--theme-navy-950) 78%, transparent) 0%,
+        color-mix(in oklab, var(--theme-navy-950) 58%, transparent) 34%,
+        color-mix(in oklab, var(--theme-navy-950) 28%, transparent) 58%,
+        color-mix(in oklab, var(--theme-navy-950) 62%, transparent) 100%
+      ),
+      var(--portfolio-banner-ambient);
+  }
+
+  html[data-appearance="light"] .portfolio-banner-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, white 82%, var(--theme-navy-950)) 0%,
+        color-mix(in oklab, white 62%, transparent) 34%,
+        color-mix(in oklab, white 28%, transparent) 58%,
+        color-mix(in oklab, var(--theme-navy-950) 55%, transparent) 100%
+      ),
+      var(--portfolio-banner-ambient);
+  }
 }
 
 .portrait-container {
@@ -762,7 +874,14 @@ body {
   filter: blur(12px);
 }
 
-.portrait-image {
+.shimmer-image.portrait-shimmer {
+  inset: 10% 16% 4%;
+  z-index: 1;
+  border-radius: 2rem;
+}
+
+.portrait-image,
+.shimmer-image + .portrait-image {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -819,7 +938,7 @@ html[data-appearance="light"]:is(
 }
 
 @media (min-width: 768px) {
-  .hero-container {
+  .portfolio-banner-container {
     width: min(100% - 3rem, 1400px);
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     grid-template-areas:
@@ -829,7 +948,7 @@ html[data-appearance="light"]:is(
     padding-block: 1.5rem 1.75rem;
   }
 
-  .hero-left {
+  .portfolio-banner-left {
     display: flex;
     grid-area: left;
     min-width: 0;
@@ -838,11 +957,11 @@ html[data-appearance="light"]:is(
     gap: 1.15rem;
   }
 
-  .hero-cards {
+  .portfolio-banner-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-visual {
+  .portfolio-banner-visual {
     min-height: 0;
     align-self: center;
   }
@@ -852,11 +971,15 @@ html[data-appearance="light"]:is(
     height: auto;
     aspect-ratio: 1308 / 1203;
   }
+
+  .workplace-figure-container {
+    width: min(100%, 30rem);
+  }
 }
 
 @media (min-width: 1200px) {
-  .hero-container {
-    min-height: clamp(456px, 50svh, 512px);
+  .portfolio-banner-container {
+    min-height: clamp(500px, 58svh, 580px);
     grid-template-columns: minmax(0, 36fr) minmax(0, 34fr) minmax(0, 30fr);
     grid-template-areas: "left visual cards";
     align-items: stretch;
@@ -864,7 +987,7 @@ html[data-appearance="light"]:is(
     padding-block: 1.1rem 0.4rem;
   }
 
-  .hero-left {
+  .portfolio-banner-left {
     display: flex;
     grid-area: left;
     min-width: 0;
@@ -873,22 +996,22 @@ html[data-appearance="light"]:is(
     gap: 1.15rem;
   }
 
-  .hero-copy {
+  .portfolio-banner-copy {
     max-width: none;
   }
 
-  .hero-visual,
-  .hero-cards {
+  .portfolio-banner-visual,
+  .portfolio-banner-cards {
     align-self: stretch;
     min-height: 100%;
   }
 
-  .hero-visual {
+  .portfolio-banner-visual {
     position: relative;
     height: auto;
   }
 
-  .hero-cards {
+  .portfolio-banner-cards {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: 0.65rem;
@@ -906,6 +1029,16 @@ html[data-appearance="light"]:is(
     margin-inline: auto;
     overflow: visible;
   }
+
+  .workplace-figure-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: auto;
+    margin-inline: auto;
+  }
 }
 
 .contact-panel {
@@ -913,86 +1046,13 @@ html[data-appearance="light"]:is(
   background: #120e0a;
 }
 
-.contact-panel__image {
-  object-fit: cover;
-  object-position: right center;
-  opacity: var(--contact-image-opacity);
-  mix-blend-mode: var(--contact-image-blend);
-  filter: var(--contact-image-filter);
-}
-
 .contact-panel__overlay {
+  z-index: 1;
   background: var(--contact-overlay);
 }
 
 .contact-panel__muted {
   color: var(--contact-muted);
-}
-
-.hero-waves {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1.5rem;
-  height: 34%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-waves__layer {
-  position: absolute;
-  inset: 0;
-  width: 200%;
-  height: 100%;
-  animation: hero-wave-drift 18s linear infinite;
-}
-
-.hero-waves__layer path {
-  fill: color-mix(in oklab, var(--theme-electric-bright) 28%, white);
-}
-
-.hero-waves__layer--back {
-  opacity: 0.28;
-  animation-duration: 22s;
-}
-
-.hero-waves__layer--mid {
-  opacity: 0.34;
-  animation-duration: 16s;
-  animation-direction: reverse;
-}
-
-.hero-waves__layer--front {
-  opacity: 0.42;
-  animation-duration: 13s;
-}
-
-.hero-waves__layer--mid path {
-  fill: color-mix(in oklab, var(--theme-accent) 22%, white);
-}
-
-.hero-waves__layer--front path {
-  fill: color-mix(in oklab, white 72%, var(--theme-electric-bright));
-}
-
-html[data-appearance="dark"] .hero-waves__layer path {
-  fill: color-mix(in oklab, var(--theme-electric) 42%, transparent);
-}
-
-html[data-appearance="dark"] .hero-waves__layer--mid path {
-  fill: color-mix(in oklab, var(--theme-accent) 36%, transparent);
-}
-
-html[data-appearance="dark"] .hero-waves__layer--front path {
-  fill: color-mix(in oklab, var(--theme-electric-bright) 28%, transparent);
-}
-
-@keyframes hero-wave-drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 .tilt-card {
@@ -1006,48 +1066,10 @@ html[data-appearance="dark"] .hero-waves__layer--front path {
 }
 
 .about-visual {
-  min-height: 16.5rem;
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      color-mix(in oklab, var(--theme-accent) 22%, transparent),
-      transparent 46%
-    ),
-    linear-gradient(180deg, var(--theme-navy-800), var(--theme-navy-950));
-}
-
-.glass-cube-fallback {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.glass-cube-fallback__shadow {
-  position: absolute;
-  bottom: 18%;
-  width: 42%;
-  height: 12%;
-  border-radius: 100%;
-  background: color-mix(in oklab, var(--theme-ink) 16%, transparent);
-  filter: blur(12px);
-}
-
-.glass-cube-fallback__cube {
-  display: grid;
-  width: 6.4rem;
-  height: 6.4rem;
-  place-items: center;
-  border: 1px solid color-mix(in oklab, var(--theme-accent) 45%, white);
-  border-radius: 1rem;
-  background: color-mix(in oklab, var(--theme-navy-900) 88%, transparent);
-  box-shadow:
-    0 0 24px color-mix(in oklab, var(--theme-accent) 22%, transparent),
-    inset 0 0 18px color-mix(in oklab, var(--theme-electric) 16%, transparent);
-  color: var(--theme-accent-strong);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 1.35rem;
-  transform: rotate(-8deg);
+  min-width: 0;
+  min-height: 18.5rem;
+  overflow: hidden;
+  background: transparent;
 }
 
 .experience-timeline {
@@ -1099,6 +1121,98 @@ html[data-appearance="dark"] .hero-waves__layer--front path {
   font-weight: 600;
 }
 
+.shimmer {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, var(--theme-navy-800) 82%, var(--theme-ink) 8%);
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--theme-ink) 16%, transparent) 48%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer-slide 1.35s ease-in-out infinite;
+}
+
+.shimmer-image {
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.shimmer-image--fill {
+  position: absolute;
+  inset: 0;
+}
+
+.shimmer-image + img {
+  z-index: 1;
+}
+
+.shimmer-image--loaded {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.shimmer-image--loaded::after {
+  animation: none;
+}
+
+.nav-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 70;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.nav-progress--pending {
+  opacity: 1;
+}
+
+.nav-progress__bar {
+  height: 100%;
+  width: 38%;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    var(--theme-accent),
+    var(--theme-electric-bright)
+  );
+  animation: nav-progress-slide 1s ease-in-out infinite;
+}
+
+.nav-progress__bar::after {
+  display: none;
+}
+
+@keyframes shimmer-slide {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nav-progress-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(12px);
@@ -1108,99 +1222,6 @@ html[data-appearance="dark"] .hero-waves__layer--front path {
 .reveal--visible {
   opacity: 1;
   transform: none;
-}
-
-.skills-constellation {
-  position: relative;
-  height: 16.5rem;
-  margin-top: 0.9rem;
-  overflow: hidden;
-  border: 1px solid var(--theme-hairline);
-  border-radius: 0.9rem;
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      color-mix(in oklab, var(--theme-accent) 16%, transparent),
-      transparent 58%
-    ),
-    color-mix(in oklab, var(--theme-navy-950) 55%, transparent);
-}
-
-.skills-constellation-fallback {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0.75rem;
-}
-
-.skills-constellation-fallback__core {
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--theme-accent) 55%, white);
-  box-shadow: 0 0 24px color-mix(in oklab, var(--theme-electric) 28%, transparent);
-}
-
-.skills-constellation__orbit {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-}
-
-.skills-constellation[data-paused] .skills-constellation__orbit li {
-  animation-play-state: paused;
-}
-
-.skills-constellation__orbit li {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border: 1px solid var(--theme-hairline);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--theme-navy-900) 82%, transparent);
-  padding: 0.18rem 0.5rem;
-  color: var(--theme-ink);
-  font-size: 0.65rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow: 0 6px 14px rgb(15 23 42 / 0.06);
-  transform:
-    translate(-50%, -50%)
-    rotate(var(--orbit-angle))
-    translateX(6.15rem)
-    rotate(calc(-1 * var(--orbit-angle)));
-  animation: constellation-orbit 28s linear infinite;
-}
-
-@keyframes constellation-orbit {
-  from {
-    transform:
-      translate(-50%, -50%)
-      rotate(var(--orbit-angle))
-      translateX(6.15rem)
-      rotate(calc(-1 * var(--orbit-angle)));
-  }
-  to {
-    transform:
-      translate(-50%, -50%)
-      rotate(calc(var(--orbit-angle) + 360deg))
-      translateX(6.15rem)
-      rotate(calc(-1 * (var(--orbit-angle) + 360deg)));
-  }
-}
-
-.skill-chip {
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.skill-chip:hover {
-  border-color: color-mix(in oklab, var(--theme-accent) 40%, var(--theme-line));
-  box-shadow: 0 8px 16px rgb(15 23 42 / 0.08);
-  transform: translateY(-1px);
 }
 
 .project-card {
@@ -1249,6 +1270,16 @@ html[data-appearance="light"] body {
 
   .reveal {
     opacity: 1;
+    transform: none;
+  }
+
+  .shimmer::after,
+  .nav-progress__bar {
+    animation: none;
+  }
+
+  .nav-progress__bar {
+    width: 100%;
     transform: none;
   }
 }

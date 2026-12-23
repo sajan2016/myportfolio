@@ -1,7 +1,7 @@
 export type NavItem = {
   id: string;
   label: string;
-  href: `#${string}`;
+  href: string;
 };
 
 export type SocialLink = {
@@ -10,13 +10,13 @@ export type SocialLink = {
   placeholder: boolean;
 };
 
-export type HeroStat = {
+export type PortfolioBannerStat = {
   value: string;
   label: string;
   placeholder?: boolean;
 };
 
-export type HeroHighlight = {
+export type PortfolioBannerHighlight = {
   title: string;
   description: string;
   icon: string;
@@ -27,6 +27,26 @@ export type AboutFact = {
   placeholder: boolean;
 };
 
+export type ProfileAvailability = {
+  status: string;
+  modes: string[];
+};
+
+export type WorkplaceSceneId = "office" | "remote";
+
+export type WorkplaceSceneAsset = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type WorkplaceScene = {
+  id: WorkplaceSceneId;
+  background: WorkplaceSceneAsset;
+  figure: WorkplaceSceneAsset;
+};
+
 export type Profile = {
   name: string;
   firstName: string;
@@ -35,13 +55,15 @@ export type Profile = {
   headline: string;
   positioning: string;
   intro: string;
+  availability: ProfileAvailability;
+  workplaceScenes: WorkplaceScene[];
   about: {
     title: string;
     paragraphs: string[];
     facts: AboutFact[];
   };
-  stats: HeroStat[];
-  highlights: HeroHighlight[];
+  stats: PortfolioBannerStat[];
+  highlights: PortfolioBannerHighlight[];
   photo: {
     src: string;
     alt: string;
@@ -56,7 +78,10 @@ export type Profile = {
     github: SocialLink;
     linkedin: SocialLink;
     youtube: SocialLink;
-    resume: SocialLink;
+    resume: SocialLink & {
+      fileName: string;
+      tooltip: string;
+    };
   };
   contactCta: {
     title: string;
@@ -101,13 +126,6 @@ export type Project = {
   demoUrl: string;
   detailsHref: string;
   placeholder: boolean;
-};
-
-export type ArchitectureNodeDetail = {
-  id: string;
-  label: string;
-  technology: string;
-  summary: string;
 };
 
 export type AiCapability = {

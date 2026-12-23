@@ -9,7 +9,8 @@ type ButtonProps = {
   variant?: ButtonVariant;
   className?: string;
   disabled?: boolean;
-  download?: boolean;
+  download?: boolean | string;
+  title?: string;
   type?: "button" | "submit";
 };
 
@@ -29,6 +30,7 @@ export function Button({
   className,
   disabled = false,
   download = false,
+  title,
   type = "button",
 }: ButtonProps) {
   const classes = cn(
@@ -45,6 +47,7 @@ export function Button({
           href={href}
           className={classes}
           download={download || undefined}
+          title={title}
           rel={isExternalHref(href) ? "noreferrer noopener" : undefined}
           target={isExternalHref(href) ? "_blank" : undefined}
         >
@@ -54,14 +57,14 @@ export function Button({
     }
 
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} title={title}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button type={type} className={classes} disabled={disabled}>
+    <button type={type} className={classes} disabled={disabled} title={title}>
       {children}
     </button>
   );

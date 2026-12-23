@@ -1,0 +1,91 @@
+.architecture-marquee {
+  --architecture-marquee-gap: 1rem;
+  --architecture-marquee-height: 13.75rem;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.architecture-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: architecture-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.architecture-marquee:has(.architecture-marquee__panel:hover)
+  .architecture-marquee__track,
+.architecture-marquee:has(.architecture-marquee__panel:focus-within)
+  .architecture-marquee__track {
+  animation-play-state: paused;
+}
+
+.architecture-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: var(--architecture-marquee-gap);
+  padding-right: var(--architecture-marquee-gap);
+}
+
+.architecture-marquee__panel {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--architecture-marquee-height);
+  overflow: hidden;
+  border: 1px solid var(--theme-line);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--theme-navy-950) 72%, transparent);
+}
+
+.architecture-marquee__image {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+@keyframes architecture-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .architecture-marquee {
+    --architecture-marquee-gap: 1.15rem;
+    --architecture-marquee-height: 18.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .architecture-marquee {
+    --architecture-marquee-height: 20.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .architecture-marquee__track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .architecture-marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

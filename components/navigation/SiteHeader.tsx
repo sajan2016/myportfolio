@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Download, Menu, X } from "lucide-react";
 import {
   GitHubIcon,
@@ -21,11 +23,37 @@ const socialIcons = {
   youtube: YouTubeIcon,
 } as const;
 
+function scrollToSection(sectionId: string) {
+  const section = document.getElementById(sectionId);
+  if (!section) {
+    return false;
+  }
+
+  section.scrollIntoView({ behavior: "instant", block: "start" });
+  const rect = section.getBoundingClientRect();
+  return rect.height > 0 && rect.top >= 0 && rect.top < 180;
+}
+
+function scrollToSectionWithRetry(sectionId: string) {
+  [0, 50, 150, 300, 600, 1000].forEach((delay) => {
+    window.setTimeout(() => {
+      scrollToSection(sectionId);
+    }, delay);
+  });
+}
+
 export function SiteHeader() {
-  const [activeId, setActiveId] = useState("home");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [activeId, setActiveId] = useState(isHome ? "home" : "projects");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (!isHome) {
+      setActiveId(pathname.startsWith("/projects") ? "projects" : "");
+      return;
+    }
+
     const sections = navigation
       .map((item) => document.getElementById(item.id))
       .filter((section): section is HTMLElement => Boolean(section));
@@ -48,7 +76,7 @@ export function SiteHeader() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome, pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -60,12 +88,12 @@ export function SiteHeader() {
   return (
     <header className="site-header sticky top-0 z-50 border-b border-hairline bg-navy-950/92">
       <Container className="flex h-16 items-center justify-between gap-3">
-        <a href="#home" className="flex shrink-0 items-center gap-2 text-ink">
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-ink">
           <LogoMark className="size-7 text-accent" />
           <span className="whitespace-nowrap font-display text-sm font-semibold tracking-wide">
             {profile.name}
           </span>
-        </a>
+        </Link>
 
         <nav
           className="site-nav hidden items-center gap-0.5 rounded-full border border-hairline bg-navy-900/90 px-1.5 py-1.5 shadow-[0_8px_24px_rgb(15_23_42_/_0.06)] lg:flex"
@@ -74,7 +102,7 @@ export function SiteHeader() {
           {navigation.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <a
+              <Link
                 key={item.id}
                 href={item.href}
                 className={cn(
@@ -91,7 +119,7 @@ export function SiteHeader() {
                     isActive ? "opacity-100" : "opacity-0",
                   )}
                 />
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -143,12 +171,13 @@ export function SiteHeader() {
 
           <Button
             href={profile.links.resume.href || undefined}
-            download
+            download={profile.links.resume.fileName}
             disabled={!profile.links.resume.href}
             variant="light"
             className="whitespace-nowrap px-3"
+            title={profile.links.resume.tooltip}
           >
-            Download Resume
+            {profile.links.resume.label}
             <Download className="size-3.5" aria-hidden="true" />
           </Button>
         </div>
@@ -175,23 +204,31 @@ export function SiteHeader() {
         >
           <Container className="flex flex-col gap-1 py-4">
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.id}
                 href={item.href}
                 className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-overlay hover:text-ink"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  document.body.style.overflow = "";
+                  setMenuOpen(false);
+                  const hashIndex = item.href.indexOf("#");
+                  if (hashIndex >= 0) {
+                    scrollToSectionWithRetry(item.href.slice(hashIndex + 1));
+                  }
+                }}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <Button
               href={profile.links.resume.href || undefined}
-              download
+              download={profile.links.resume.fileName}
               disabled={!profile.links.resume.href}
               variant="light"
               className="mt-3"
+              title={profile.links.resume.tooltip}
             >
-              Download Resume
+              {profile.links.resume.label}
               <Download className="size-3.5" aria-hidden="true" />
             </Button>
           </Container>

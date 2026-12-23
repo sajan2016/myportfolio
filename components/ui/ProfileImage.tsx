@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ShimmerImage } from "@/components/ui/ShimmerImage";
 import { profile } from "@/data/profile";
 
 export function ProfileImage() {
@@ -6,7 +6,7 @@ export function ProfileImage() {
     <div className="profile-image">
       <div className="profile-image__halo" aria-hidden="true" />
       <div className="profile-image__ground" aria-hidden="true" />
-      <Image
+      <ShimmerImage
         src={profile.photo.src}
         alt={profile.photo.alt}
         fill
@@ -15,6 +15,7 @@ export function ProfileImage() {
         preload
         fetchPriority="high"
         className="portrait-image"
+        shimmerClassName="portrait-shimmer"
       />
       <div className="profile-image__edge" aria-hidden="true" />
     </div>

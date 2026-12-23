@@ -1,18 +1,23 @@
-import { ArchitectureDiagram } from "@/components/architecture/ArchitectureDiagram";
+import Link from "next/link";
+import { ArchitectureMarquee } from "@/components/architecture/ArchitectureMarquee";
 import { Panel } from "@/components/ui/Panel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export function ArchitectureSection() {
   return (
-    <Panel id="architecture" className="section-anchor p-5">
-      <SectionTitle>System Architecture</SectionTitle>
-      <div className="mt-4">
-        <ArchitectureDiagram />
+    <Panel id="architecture" className="section-anchor overflow-hidden p-5">
+      <div className="flex items-center justify-between gap-3">
+        <SectionTitle>System Architecture</SectionTitle>
+        <Link
+          href="/viewsystemdesign"
+          className="shrink-0 text-xs font-medium text-accent-strong transition-colors duration-200 hover:text-ink sm:text-sm"
+        >
+          View System Design →
+        </Link>
       </div>
-      <p className="mt-3 text-[11px] text-muted">
-        Interactive architecture diagram of a typical application flow. Select a
-        node to view details.
-      </p>
+      <div className="mt-4">
+        <ArchitectureMarquee />
+      </div>
     </Panel>
   );
 }

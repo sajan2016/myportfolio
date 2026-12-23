@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { ArrowRight, Mail } from "lucide-react";
 import {
   GitHubIcon,
   LinkedInIcon,
 } from "@/components/icons/BrandIcons";
+import { ContactConstellationAnimation } from "@/components/contact/ContactConstellationAnimation";
 import { Button } from "@/components/ui/Button";
 import { profile } from "@/data/profile";
 
@@ -16,13 +16,7 @@ export function ContactSection() {
       className="contact-panel section-anchor relative isolate overflow-hidden rounded-2xl border border-accent/30 p-5 shadow-glow"
     >
       <div className="contact-panel__media pointer-events-none absolute inset-0" aria-hidden="true">
-        <Image
-          src="/images/contact-constellation.jpg"
-          alt=""
-          fill
-          sizes="(max-width: 1024px) 100vw, 420px"
-          className="contact-panel__image"
-        />
+        <ContactConstellationAnimation />
         <div className="contact-panel__overlay absolute inset-0" />
       </div>
       <div className="relative z-10">

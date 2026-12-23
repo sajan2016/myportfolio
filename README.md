@@ -31,7 +31,7 @@ Replace placeholder values before publishing. Do not add unconfirmed achievement
 ## Assets
 
 - Profile photograph: `public/images/sajan-gurung.jpg`
-- Hero portrait cutout: `public/images/sajan-gurung-cutout.webp`
-- Hero particle wave: `public/images/hero-particle-wave.webp`
-- Resume: add a confirmed PDF to `public/resume/`
+- Portfolio banner portrait cutout: `public/images/sajan-gurung-cutout.webp`
+- Portfolio banner particle wave: `public/images/portfolio-banner-particle-wave.webp`
+- Resume: `public/resume/Sajan-Gurung-Fullstack-Software-Engineer-Resume.pdf`
 - Site URL: set `NEXT_PUBLIC_SITE_URL` for production metadata

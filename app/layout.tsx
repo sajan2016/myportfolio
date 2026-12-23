@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
+import { NavigationProgress } from "@/components/navigation/NavigationProgress";
+import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteConfig } from "@/lib/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -64,13 +66,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-palette="default"
       data-appearance="dark"
       data-theme-mode="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <NavigationProgress />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-navy-950"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

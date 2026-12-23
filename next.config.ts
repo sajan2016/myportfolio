@@ -7,9 +7,6 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   partialPrefetching: true,
-  experimental: {
-    optimizePackageImports: ["three", "@react-three/drei", "@react-three/fiber"],
-  },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75],
