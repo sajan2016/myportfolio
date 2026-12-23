@@ -1,5 +1,15 @@
 import type { ExperienceItem } from "@/types";
 
+export const experienceCta = {
+  eyebrow: "OPEN TO NEW OPPORTUNITIES",
+  heading: "The next chapter?",
+  message: "I'd love to be part of your team.",
+  supporting:
+    "I'm looking forward to building meaningful products, solving challenging problems and creating impact together.",
+  actionLabel: "Let's connect",
+  href: "/#contact",
+} as const;
+
 export const experience: ExperienceItem[] = [
   {
     id: "tavant",

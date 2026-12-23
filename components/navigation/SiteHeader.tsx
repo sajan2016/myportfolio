@@ -23,6 +23,19 @@ const socialIcons = {
   youtube: YouTubeIcon,
 } as const;
 
+function getRouteActiveId(pathname: string) {
+  if (pathname.startsWith("/ai")) {
+    return "ai";
+  }
+  if (pathname.startsWith("/projects")) {
+    return "projects";
+  }
+  if (pathname.startsWith("/viewsystemdesign")) {
+    return "architecture";
+  }
+  return "";
+}
+
 function scrollToSection(sectionId: string) {
   const section = document.getElementById(sectionId);
   if (!section) {
@@ -45,12 +58,12 @@ function scrollToSectionWithRetry(sectionId: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [activeId, setActiveId] = useState(isHome ? "home" : "projects");
+  const [homeActiveId, setHomeActiveId] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const activeId = isHome ? homeActiveId : getRouteActiveId(pathname);
 
   useEffect(() => {
     if (!isHome) {
-      setActiveId(pathname.startsWith("/projects") ? "projects" : "");
       return;
     }
 
@@ -65,7 +78,7 @@ export function SiteHeader() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
         if (visible?.target.id) {
-          setActiveId(visible.target.id);
+          setHomeActiveId(visible.target.id);
         }
       },
       {
@@ -110,7 +123,7 @@ export function SiteHeader() {
                   isActive ? "text-ink" : "text-muted hover:text-ink",
                 )}
                 aria-current={isActive ? "page" : undefined}
-                onClick={() => setActiveId(item.id)}
+                onClick={() => setHomeActiveId(item.id)}
               >
                 {item.label}
                 <span

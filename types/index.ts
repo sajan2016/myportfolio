@@ -128,10 +128,36 @@ export type Project = {
   placeholder: boolean;
 };
 
+export type AiLearningResource = {
+  label: string;
+  href: string;
+};
+
 export type AiCapability = {
   id: string;
+  slug: string;
   title: string;
-  description: string;
+  subtitle?: string;
+  definition: string;
+  keyConcepts: string[];
+  learningResources: AiLearningResource[];
   icon: string;
-  placeholder: boolean;
+};
+
+export type ProjectSystemDesign = {
+  slug: string;
+  title: string;
+  summary: string;
+  stack: string[];
+  thumbnail: {
+    src: string;
+    alt: string;
+  };
+  placeholder?: boolean;
+  diagram?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };

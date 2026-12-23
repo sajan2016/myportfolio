@@ -52,16 +52,14 @@ export const profile: Profile = {
       "My work centers on building maintainable products, solving implementation problems carefully, and supporting teams with clear technical direction. Specific project outcomes should be added only after they are confirmed.",
     ],
     facts: [
-      { label: "Location placeholder", placeholder: true },
-      { label: "Education placeholder", placeholder: true },
-      { label: "Tech Lead @ Tavant", placeholder: false },
-      { label: "Interests placeholder", placeholder: true },
+      { label: "Location Bengaluru, India", placeholder: false },
+      { label: "Education MCA from Tribhuvan University", placeholder: false },
+      { label: "Former Tech Lead @ Tavant", placeholder: false },
+      { label: "Interests Reading books, watching movies, and traveling", placeholder: false },
     ],
   },
   stats: [
-    { value: "9+", label: "Years Experience" },
-    { value: "—", label: "Projects", placeholder: true },
-    { value: "Tech Lead", label: "Current Role" },
+    { value: "9+", label: "Years Experience" }
   ],
   highlights: [
     {

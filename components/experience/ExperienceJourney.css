@@ -1,0 +1,146 @@
+.experience-journey {
+  position: relative;
+  isolation: isolate;
+}
+
+.experience-journey__wash {
+  pointer-events: none;
+  position: absolute;
+  inset: -1.25rem;
+  z-index: 0;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      color-mix(in oklab, var(--theme-accent) 18%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 88%,
+      color-mix(in oklab, var(--theme-electric) 14%, transparent),
+      transparent 46%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--theme-navy-800) 55%, transparent),
+      transparent 70%
+    );
+}
+
+.experience-journey__stage,
+.experience-journey__timeline,
+.experience-journey__cta {
+  position: relative;
+  z-index: 1;
+}
+
+.experience-journey__stage {
+  display: grid;
+}
+
+.experience-journey__timeline,
+.experience-journey__cta {
+  grid-area: 1 / 1;
+}
+
+.experience-journey__cta {
+  display: flex;
+  align-self: stretch;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.experience-cta {
+  display: flex;
+  min-height: 100%;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  padding-block: 0.4rem 0.2rem;
+}
+
+.experience-cta__heading {
+  line-height: 1.2;
+}
+
+.experience-cta__message {
+  line-height: 1.5;
+}
+
+.experience-cta__support {
+  max-width: 34rem;
+}
+
+.experience-timeline__line {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  background: color-mix(in oklab, var(--theme-accent) 42%, transparent);
+  transform-origin: bottom center;
+}
+
+.experience-journey--cta .experience-journey__timeline {
+  pointer-events: none;
+}
+
+.experience-journey--cta .experience-journey__timeline * {
+  pointer-events: none;
+}
+
+.experience-journey--cta .experience-journey__cta {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.experience-journey--static .experience-journey__stage {
+  display: block;
+}
+
+.experience-journey--static .experience-journey__cta {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--theme-hairline);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.experience-journey--static .experience-cta {
+  padding-block: 0;
+}
+
+@media (max-width: 767px) {
+  .experience-cta {
+    gap: 0.75rem;
+  }
+
+  .experience-cta__heading {
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-journey__wash {
+    opacity: 0;
+  }
+
+  .experience-journey__stage {
+    display: block;
+  }
+
+  .experience-journey__cta {
+    margin-top: 1.5rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--theme-hairline);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .experience-cta {
+    padding-block: 0;
+  }
+}

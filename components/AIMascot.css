@@ -1,0 +1,194 @@
+.ai-mascot {
+  --ai-mascot-size: 76px;
+  --ai-mascot-hide-x: -42%;
+  --ai-mascot-hide-y: -58%;
+  position: absolute;
+  z-index: 40;
+  width: var(--ai-mascot-size);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translate3d(var(--ai-mascot-hide-x), var(--ai-mascot-hide-y), 0);
+  transition:
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms ease;
+  will-change: transform, opacity;
+}
+
+.ai-mascot--top-left {
+  top: -0.1rem;
+  left: -0.7rem;
+}
+
+.ai-mascot--top-right {
+  top: -0.15rem;
+  right: -0.7rem;
+}
+
+.ai-mascot--bottom-left {
+  bottom: -2.15rem;
+  left: -1.45rem;
+}
+
+.ai-mascot--bottom-right {
+  right: -1.2rem;
+  bottom: -1.95rem;
+}
+
+.ai-mascot--relocating {
+  transition: none;
+}
+
+.ai-mascot--entering,
+.ai-mascot--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ai-mascot--entering {
+  transition:
+    transform 620ms cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 480ms ease;
+}
+
+.ai-mascot__body {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.ai-mascot--entering .ai-mascot__body {
+  animation: ai-mascot-bounce 620ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.ai-mascot--visible .ai-mascot__body {
+  animation: ai-mascot-float 3.4s ease-in-out infinite;
+}
+
+.ai-mascot__image {
+  display: none;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.ai-mascot__image--active {
+  display: block;
+}
+
+.ai-mascot__blink {
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(10 12 28 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ai-mascot--top-left .ai-mascot__blink {
+  top: 34%;
+  left: 24%;
+  width: 50%;
+  height: 34%;
+}
+
+.ai-mascot--top-right .ai-mascot__blink {
+  top: 30%;
+  left: 30%;
+  width: 46%;
+  height: 32%;
+}
+
+.ai-mascot--bottom-left .ai-mascot__blink {
+  top: 34%;
+  left: 24%;
+  width: 50%;
+  height: 30%;
+}
+
+.ai-mascot--bottom-right .ai-mascot__blink {
+  top: 24%;
+  left: 30%;
+  width: 46%;
+  height: 30%;
+}
+
+.ai-mascot--blinking .ai-mascot__blink {
+  animation: ai-mascot-blink 180ms ease-in-out;
+}
+
+@keyframes ai-mascot-bounce {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+  62% {
+    transform: translate3d(0, -3px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ai-mascot-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes ai-mascot-blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .ai-mascot {
+    --ai-mascot-size: 52px;
+  }
+
+  .ai-mascot--top-left {
+    top: 0.15rem;
+    left: -0.35rem;
+  }
+
+  .ai-mascot--top-right {
+    top: 0.1rem;
+    right: -0.35rem;
+  }
+
+  .ai-mascot--bottom-left {
+    bottom: -1.45rem;
+    left: -0.7rem;
+  }
+
+  .ai-mascot--bottom-right {
+    right: -0.65rem;
+    bottom: -1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-mascot,
+  .ai-mascot--entering,
+  .ai-mascot--visible,
+  .ai-mascot--exiting,
+  .ai-mascot--relocating {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ai-mascot--entering .ai-mascot__body,
+  .ai-mascot--visible .ai-mascot__body,
+  .ai-mascot--blinking .ai-mascot__blink {
+    animation: none;
+  }
+}

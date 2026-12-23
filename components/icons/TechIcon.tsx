@@ -57,8 +57,11 @@ export function TechIcon({ name, className }: TechIconProps) {
     case "nodejs":
       return (
         <svg viewBox="0 0 24 24" className={classes} aria-hidden="true">
-          <path d="M12 2.4 20.2 7v10L12 21.6 3.8 17V7L12 2.4Z" fill="#3C873A" />
-          <path d="M12 7.2v9.6M8.4 9.2 12 7.2l3.6 2" stroke="#E8F5E9" strokeWidth="1.2" fill="none" />
+          <path d="M12 2.15 20.5 7v10L12 21.85 3.5 17V7L12 2.15Z" fill="#3C873A" />
+          <path
+            d="M8.35 8.15h1.55l2.55 4.55V8.15H14v7.7h-1.5L9.9 11.2v4.65H8.35V8.15Z"
+            fill="#F8FAFC"
+          />
         </svg>
       );
     case "express":
@@ -116,10 +119,16 @@ export function TechIcon({ name, className }: TechIconProps) {
     case "ai":
       return (
         <svg viewBox="0 0 24 24" className={classes} aria-hidden="true">
-          <circle cx="12" cy="12" r="9" fill="#111827" stroke="#A78BFA" />
-          <path d="M8 14.5c1.2-3 2.2-4.5 4-4.5s2.8 1.5 4 4.5" stroke="#E9D5FF" strokeWidth="1.4" fill="none" />
-          <circle cx="9.2" cy="10" r="1" fill="#E9D5FF" />
-          <circle cx="14.8" cy="10" r="1" fill="#E9D5FF" />
+          <circle cx="12" cy="12" r="10" fill="#111827" />
+          <path
+            d="M9.3 12h5.2M13.4 8.7 10.6 11.1M13.4 15.3 10.6 12.9"
+            stroke="#F8FAFC"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <circle cx="8.15" cy="12" r="1.7" fill="#F8FAFC" />
+          <circle cx="15.7" cy="8.15" r="1.7" fill="#F8FAFC" />
+          <circle cx="15.7" cy="15.85" r="1.7" fill="#F8FAFC" />
         </svg>
       );
     case "rag":

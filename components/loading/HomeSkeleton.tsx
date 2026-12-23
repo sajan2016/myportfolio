@@ -67,10 +67,10 @@ export function HomeSkeleton() {
           <div className="portfolio-banner-cards">
             {Array.from({ length: 4 }, (_, index) => (
               <div key={index} className="portfolio-banner-card">
-                <Shimmer className="size-9 rounded-lg" />
+                <Shimmer className="size-11 rounded-[0.85rem]" />
                 <div className="min-w-0 flex-1 space-y-2">
-                  <Shimmer className="h-4 w-28" />
-                  <Shimmer className="h-3 w-36" />
+                  <Shimmer className="h-4 w-32" />
+                  <Shimmer className="h-3.5 w-40" />
                 </div>
               </div>
             ))}
